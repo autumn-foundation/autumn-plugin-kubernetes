@@ -10,6 +10,10 @@ readme = "README.md"
 keywords = ["autumn", "kubernetes", "k8s", "leader-election", "lease"]
 categories = ["web-programming", "asynchronous"]
 
+[workspace]
+# The xtask crate is the task runner. It is not published.
+members = [".", "xtask"]
+
 [features]
 default = []
 # Selects the newest Kubernetes API version in k8s-openapi. For apps only.
