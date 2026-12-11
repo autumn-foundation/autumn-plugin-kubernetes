@@ -1,3 +1,8 @@
 # Local builds only. Consumers pick their own Kubernetes version.
 [env]
 K8S_OPENAPI_ENABLED_VERSION = "1.36"
+
+[alias]
+# The task runner. CI runs each gate through it, for example
+# `cargo xtask clippy`. `cargo xtask list` shows the tasks.
+xtask = ["run", "--quiet", "--locked", "--package", "xtask", "--"]

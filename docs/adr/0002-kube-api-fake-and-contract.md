@@ -16,7 +16,7 @@ paused time. A fake can drift from the real server.
   fault injection (outage, latency, 403, failing writes and events).
 - `tests/common/contract.rs` holds one contract. Both implementations must
   pass it. `tests/apiserver.rs` runs it on a real `kube-apiserver`.
-- `scripts/envtest.sh` starts etcd and `kube-apiserver` binaries. No
+- `cargo xtask envtest-start` (`xtask/src/repo/envtest.rs`) starts etcd and `kube-apiserver` binaries. No
   containers, no kubelet. CI and laptops use the same script.
 
 ## Results

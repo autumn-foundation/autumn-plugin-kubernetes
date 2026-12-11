@@ -18,25 +18,24 @@ Kubernetes plugin for autumn-web 0.11. Style for all docs and comments: ASD-STE1
 | `src/manifest.rs` | YAML generator. |
 | `src/plugin.rs` | `KubernetesPlugin`, `KubernetesRuntime`. |
 | `tests/` | `leader.rs`, `plugin.rs`, `manifest.rs`, `contract.rs` (fake). `load.rs` (config loading through `examples/manifests`). `apiserver.rs` (real server). `common/contract.rs`: one contract for all `KubeApi`s. |
-| `scripts/envtest.sh` | Starts etcd and kube-apiserver. No containers. |
+| `xtask/src/repo/envtest.rs` | Starts etcd and kube-apiserver. No containers. |
 | `docs/` | `plan.md`, `ac-evidence.md`, ADRs. |
 
 ## Commands
 
+CI runs each gate through `cargo xtask <task>` (`xtask/src/repo.rs`). `cargo xtask list` shows the commands. `cargo xtask ci` runs all CI tasks in order. A new CI step is a task plus one `run: cargo xtask <task>` line. Do not put logic in the YAML.
+
 ```bash
-git config core.hooksPath .githooks   # pre-commit: fmt, clippy, test
-cargo fmt --check
-cargo clippy --all-targets -- -D warnings
-cargo test
-# Real API server:
-scripts/envtest.sh start              # prints export KUBE_IT_DIR=...
+git config core.hooksPath .githooks   # pre-commit: cargo xtask pre-commit
+cargo xtask fmt
+cargo xtask clippy
+cargo xtask test
+cargo xtask coverage        # starts etcd + kube-apiserver, runs llvm-cov, stops them
+cargo xtask envtest-start   # real API server for a manual run: prints export KUBE_IT_DIR=...
 KUBE_IT_DIR=$PWD/target/envtest cargo test --test apiserver
-scripts/envtest.sh stop
-cargo build --examples   # llvm-cov builds examples as test harnesses
-KUBE_IT_DIR=$PWD/target/envtest AUTUMN_K8S_EXAMPLES_DIR=$PWD/target/debug/examples \
-  cargo llvm-cov --all-targets --summary-only
-verus verus/policy.rs
-K8S_OPENAPI_ENABLED_VERSION=1.32 cargo check --lib   # each of 1.32..1.36
+cargo xtask envtest-stop
+cargo xtask verus
+cargo xtask k8s-1.32        # each of 1.32..1.36
 ```
 
 ## Rules

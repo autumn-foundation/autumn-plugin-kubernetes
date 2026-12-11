@@ -1,7 +1,7 @@
 //! Tests against a real `kube-apiserver` (AC3, AC4, AC5, AC7, AC8, AC11,
 //! AC14).
 //!
-//! Run `scripts/envtest.sh start` first and export `KUBE_IT_DIR`. With no
+//! Run `cargo xtask envtest-start` first and export `KUBE_IT_DIR`. With no
 //! `KUBE_IT_DIR` the tests skip, unless `KUBE_IT_REQUIRED=1` (CI).
 #![allow(
     missing_docs,
@@ -38,7 +38,7 @@ fn it_dir() -> Option<PathBuf> {
             std::env::var_os("KUBE_IT_REQUIRED").is_none(),
             "KUBE_IT_REQUIRED is set but KUBE_IT_DIR is not"
         );
-        eprintln!("skip: KUBE_IT_DIR is not set (run scripts/envtest.sh start)");
+        eprintln!("skip: KUBE_IT_DIR is not set (run cargo xtask envtest-start)");
     }
     dir
 }
